@@ -1,0 +1,25 @@
+// ----------------------------------
+// print sorted list of all courses
+// ----------------------------------
+void PrintCourseList(const vector<Course>& courses) {
+    if (courses.empty()) {
+        cout << "\nSorry! No data was loaded. Please load the file first . . ." << endl;
+        return;
+    }
+
+    // create a vector for the courses to sort
+    vector<Course> sortedCourses = courses;
+
+    // sort the courses alphanumerically from lowest to highest
+    sort(sortedCourses.begin(), sortedCourses.end(),
+        [](const Course& a, const Course& b) {
+            return a.courseNumber < b.courseNumber;
+        });
+
+    cout << "\nBelow is a sample schedule: " << endl;
+
+    // split the sorted courses with a colon as course number: course title
+    for (const auto& c : sortedCourses) {
+        cout << c.courseNumber << ": " << c.title << endl;
+    }
+}
